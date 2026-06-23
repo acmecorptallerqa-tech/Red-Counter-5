@@ -1,0 +1,36 @@
+{
+  "name": "red-counter-2",
+  "version": "1.0.0",
+  "description": "A production-ready browser-based counter app built with HTML, CSS, and vanilla JS using Clean Architecture.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve . --listen 8080",
+    "lint": "npx eslint \"src/**/*.js\"",
+    "lint:fix": "npx eslint \"src/**/*.js\" --fix",
+    "format": "npx prettier --write \"**/*.{js,css,html,json,md}\"",
+    "format:check": "npx prettier --check \"**/*.{js,css,html,json,md}\""
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions"
+  ],
+  "keywords": [
+    "counter",
+    "vanilla-js",
+    "clean-architecture",
+    "html",
+    "css"
+  ],
+  "license": "MIT"
+}

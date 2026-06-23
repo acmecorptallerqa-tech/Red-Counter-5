@@ -1,0 +1,425 @@
+/*
+ * main.css — Core application styles for Red Counter 2
+ * Import order: reset → tokens → main
+ */
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Skip Link (Accessibility) ──────────────────────────────────────────── */
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-neutral-0);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  z-index: 100;
+  transform: translateY(-200%);
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+
+.app-header {
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-logo__icon {
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-black);
+  color: var(--color-neutral-0);
+  box-shadow: var(--shadow-glow-sm);
+  flex-shrink: 0;
+}
+
+.app-logo__name {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.app-logo__badge {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  padding: 0.1rem var(--space-2);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.app-footer {
+  padding: var(--space-4) var(--space-8);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.app-footer__text {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.app-footer__kbd {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.app-footer__kbd kbd {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-neutral-300);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+}
+
+/* ── Counter Card ────────────────────────────────────────────────────────── */
+
+.counter-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12) var(--space-16);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative glow behind the card */
+.counter-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(244, 63, 94, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.counter-card__header {
+  text-align: center;
+}
+
+.counter-card__title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Counter Value Display ───────────────────────────────────────────────── */
+
+.counter-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.counter-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-hero);
+  font-weight: var(--font-weight-black);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-accent);
+  text-shadow: var(--shadow-glow-accent);
+  transition:
+    color var(--transition-slow),
+    text-shadow var(--transition-slow),
+    transform var(--transition-fast);
+  transform-origin: center;
+  min-width: 3ch;
+  text-align: center;
+  /* Prevent layout shift when number width changes */
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-value--positive {
+  color: var(--color-positive);
+  text-shadow: 0 0 40px -8px rgba(74, 222, 128, 0.5);
+}
+
+.counter-value--negative {
+  color: var(--color-negative);
+  text-shadow: var(--shadow-glow-accent);
+}
+
+.counter-value--zero {
+  color: var(--color-zero);
+  text-shadow: none;
+}
+
+/* Pulse animation triggered via JS class */
+@keyframes pulse-scale {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.counter-value--pulse {
+  animation: pulse-scale 200ms ease-out forwards;
+}
+
+.counter-state-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  height: 1.4em; /* Reserve space to avoid layout shift */
+}
+
+/* ── Action Buttons ──────────────────────────────────────────────────────── */
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  transition:
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+  box-shadow: var(--shadow-btn);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 2px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Primary action buttons (increment / decrement) */
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-neutral-0);
+  min-width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-2xl);
+  padding: 0;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-glow-sm), var(--shadow-btn);
+}
+
+.btn--primary:active:not(:disabled) {
+  background: var(--color-accent-active);
+}
+
+.btn--primary:disabled {
+  background: var(--color-neutral-700);
+  color: var(--color-neutral-500);
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* Ghost / secondary button (reset) */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  border-color: var(--color-neutral-600);
+}
+
+.btn--ghost:active:not(:disabled) {
+  background: var(--color-neutral-700);
+}
+
+/* Large primary buttons with label */
+.btn--lg {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: var(--text-3xl);
+}
+
+/* ── Error Banner ────────────────────────────────────────────────────────── */
+
+.error-banner {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-card);
+  z-index: 50;
+  max-width: calc(100vw - var(--space-8));
+  animation: slide-up 200ms ease-out;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateX(-50%) translateY(1rem); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+.error-banner__icon {
+  font-size: var(--text-lg);
+  flex-shrink: 0;
+}
+
+.error-banner__message {
+  font-size: var(--text-sm);
+  color: var(--color-error-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.error-banner__dismiss {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error-text);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  transition: background var(--transition-fast);
+}
+
+.error-banner__dismiss:hover {
+  background: rgba(244, 63, 94, 0.15);
+}
+
+/* ── Responsive Adjustments ─────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: var(--space-4) var(--space-4);
+  }
+
+  .counter-card {
+    padding: var(--space-8) var(--space-6);
+    gap: var(--space-8);
+    border-radius: var(--radius-lg);
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .btn--lg {
+    width: 3.75rem;
+    height: 3.75rem;
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

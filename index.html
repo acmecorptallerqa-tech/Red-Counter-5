@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Red Counter 2 — A production-ready counter app built with Clean Architecture." />
+    <meta name="theme-color" content="#f43f5e" />
+
+    <!-- Open Graph -->
+    <meta property="og:title"       content="Red Counter 2" />
+    <meta property="og:description" content="A sleek, accessible counter application." />
+    <meta property="og:type"        content="website" />
+
+    <title>Red Counter 2</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="src/styles/reset.css" />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/main.css" />
+
+    <!-- Favicon (inline SVG data URI) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f43f5e'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='20' font-family='monospace' font-weight='900' fill='white'>R</text></svg>"
+    />
+  </head>
+
+  <body>
+    <!-- Skip to main content (accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <header class="app-header" role="banner">
+      <a href="/" class="app-logo" aria-label="Red Counter 2 home">
+        <div class="app-logo__icon" aria-hidden="true">R</div>
+        <span class="app-logo__name">Red Counter 2</span>
+      </a>
+      <span class="app-logo__badge" aria-label="Version 2">v2</span>
+    </header>
+
+    <!-- ── Main Content ───────────────────────────────────────────────── -->
+    <main id="main-content" class="app-main" role="main">
+      <section
+        class="counter-card"
+        aria-labelledby="counter-card-title"
+        aria-describedby="counter-state-label"
+      >
+        <!-- Card heading -->
+        <header class="counter-card__header">
+          <h1 id="counter-card-title" class="counter-card__title">Counter</h1>
+        </header>
+
+        <!-- Counter display -->
+        <div class="counter-display" role="status" aria-live="polite" aria-atomic="true">
+          <output
+            id="counter-value"
+            class="counter-value counter-value--zero"
+            for="btn-increment btn-decrement btn-reset"
+            aria-label="Current count: 0"
+          >
+            0
+          </output>
+          <p id="counter-state-label" class="counter-state-label">At zero</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="counter-controls" role="group" aria-label="Counter controls">
+          <button
+            id="btn-decrement"
+            class="btn btn--primary btn--lg"
+            aria-label="Decrement counter"
+            title="Decrement (↓ or Arrow Down)"
+            type="button"
+          >
+            −
+          </button>
+
+          <button
+            id="btn-reset"
+            class="btn btn--ghost"
+            aria-label="Reset counter to zero"
+            title="Reset (R)"
+            type="button"
+          >
+            Reset
+          </button>
+
+          <button
+            id="btn-increment"
+            class="btn btn--primary btn--lg"
+            aria-label="Increment counter"
+            title="Increment (↑ or Arrow Up)"
+            type="button"
+          >
+            +
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────────────────── -->
+    <footer class="app-footer" role="contentinfo">
+      <p class="app-footer__text">Red Counter 2 &mdash; Clean Architecture Demo</p>
+      <p class="app-footer__text app-footer__kbd" aria-label="Keyboard shortcuts">
+        <kbd title="Arrow Up to increment">↑</kbd>
+        <kbd title="Arrow Down to decrement">↓</kbd>
+        <kbd title="R to reset">R</kbd>
+      </p>
+    </footer>
+
+    <!-- ── Error Banner ───────────────────────────────────────────────── -->
+    <div
+      id="error-banner"
+      class="error-banner"
+      role="alert"
+      aria-live="assertive"
+      hidden
+    >
+      <span class="error-banner__icon" aria-hidden="true">⚠</span>
+      <span id="error-message" class="error-banner__message"></span>
+      <button
+        id="error-dismiss"
+        class="error-banner__dismiss"
+        type="button"
+        aria-label="Dismiss error"
+      >
+        Dismiss
+      </button>
+    </div>
+
+    <!-- ── Application Script ─────────────────────────────────────────── -->
+    <!--
+      ES modules: `type="module"` gives us:
+        - import/export syntax
+        - Deferred execution (after DOM parse)
+        - Strict mode by default
+        - Scoped variables (no global pollution)
+    -->
+    <script type="module" src="src/interfaces/app.js"></script>
+  </body>
+</html>

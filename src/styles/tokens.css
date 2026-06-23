@@ -1,0 +1,100 @@
+/*
+ * tokens.css — Design tokens for Red Counter 2
+ * All colours, spacing, typography, and animation values live here.
+ */
+
+:root {
+  /* ── Brand Palette ── */
+  --color-red-50:  #fff1f2;
+  --color-red-100: #ffe4e6;
+  --color-red-200: #fecdd3;
+  --color-red-300: #fda4af;
+  --color-red-400: #fb7185;
+  --color-red-500: #f43f5e;
+  --color-red-600: #e11d48;
+  --color-red-700: #be123c;
+  --color-red-800: #9f1239;
+  --color-red-900: #881337;
+  --color-red-950: #4c0519;
+
+  /* ── Neutral Palette ── */
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
+
+  /* ── Semantic Colours ── */
+  --color-bg:            var(--color-neutral-950);
+  --color-surface:       var(--color-neutral-900);
+  --color-surface-raised:#17203a;
+  --color-border:        var(--color-neutral-800);
+  --color-text-primary:  var(--color-neutral-50);
+  --color-text-muted:    var(--color-neutral-400);
+  --color-accent:        var(--color-red-500);
+  --color-accent-hover:  var(--color-red-400);
+  --color-accent-active: var(--color-red-600);
+  --color-positive:      #4ade80;
+  --color-negative:      var(--color-red-400);
+  --color-zero:          var(--color-neutral-400);
+  --color-error-bg:      var(--color-red-950);
+  --color-error-border:  var(--color-red-700);
+  --color-error-text:    var(--color-red-300);
+
+  /* ── Typography ── */
+  --font-sans:  'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px */
+  --text-hero: clamp(5rem, 20vw, 10rem);
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-black:    900;
+
+  /* ── Spacing ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ── Border Radius ── */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   1rem;
+  --radius-xl:   1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-glow-accent: 0 0 40px -8px rgba(244, 63, 94, 0.6);
+  --shadow-glow-sm:     0 0 16px -4px rgba(244, 63, 94, 0.3);
+  --shadow-card:        0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-btn:         0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* ── Transitions ── */
+  --transition-fast:   80ms ease;
+  --transition-normal: 150ms ease;
+  --transition-slow:   300ms ease;
+}
